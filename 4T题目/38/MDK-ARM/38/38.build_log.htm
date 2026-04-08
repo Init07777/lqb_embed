@@ -1,0 +1,135 @@
+<html>
+<body>
+<pre>
+<h1>礦ision Build Log</h1>
+<h2>Tool Versions:</h2>
+IDE-Version: μVision V5.24.2.0
+Copyright (C) 2017 ARM Ltd and ARM Germany GmbH. All rights reserved.
+License Information: 1 Ying, 1, LIC=----
+ 
+Tool Versions:
+Toolchain:       MDK-Lite  Version: 5.24.1
+Toolchain Path:  D:\Keil\ARM\ARMCC\Bin
+C Compiler:      Armcc.exe V5.06 update 5 (build 528)
+Assembler:       Armasm.exe V5.06 update 5 (build 528)
+Linker/Locator:  ArmLink.exe V5.06 update 5 (build 528)
+Library Manager: ArmAr.exe V5.06 update 5 (build 528)
+Hex Converter:   FromElf.exe V5.06 update 5 (build 528)
+CPU DLL:         SARMCM3.DLL V5.24.1
+Dialog DLL:      DCM.DLL V1.16.0.0
+Target DLL:      CMSIS_AGDI.dll V1.28.3.0
+Dialog DLL:      TCM.DLL V1.32.0.0
+ 
+<h2>Project:</h2>
+C:\Users\Ying\Desktop\STM32CubeMX file\4T题目\38\MDK-ARM\38.uvprojx
+Project File Date:  06/12/2025
+
+<h2>Output:</h2>
+*** Using Compiler 'V5.06 update 5 (build 528)', folder: 'D:\Keil\ARM\ARMCC\Bin'
+Build target '38'
+compiling main.c...
+../code/hai.h(1): warning:  #1295-D: Deprecated declaration B1_KEY - give arg types
+  uint8_t B1_KEY();
+../code/hai.h(2): warning:  #1295-D: Deprecated declaration get_vol - give arg types
+  float get_vol();
+../Core/Src/main.c(99): warning:  #188-D: enumerated type mixed with another type
+  	HAL_GPIO_WritePin(
+PIOD, 
+PIO_PIN_2, 0);
+../Core/Src/main.c(117): warning:  #1035-D: single-precision operand implicitly converted to double-precision
+  			if(vol < 1.65) //切换到工作页面
+../Core/Src/main.c(137): warning:  #188-D: enumerated type mixed with another type
+  			HAL_GPIO_WritePin(
+PIOD, 
+PIO_PIN_2, 1);
+../Core/Src/main.c(138): warning:  #188-D: enumerated type mixed with another type
+  			HAL_GPIO_WritePin(
+PIOC, 
+PIO_PIN_8, 0);
+../Core/Src/main.c(139): warning:  #188-D: enumerated type mixed with another type
+  			HAL_GPIO_WritePin(
+PIOC, 
+PIO_PIN_9, 1);
+../Core/Src/main.c(140): warning:  #188-D: enumerated type mixed with another type
+  			HAL_GPIO_WritePin(
+PIOC, 
+PIO_PIN_10, 1);
+../Core/Src/main.c(141): warning:  #188-D: enumerated type mixed with another type
+  			HAL_GPIO_WritePin(
+PIOD, 
+PIO_PIN_2, 0);
+../Core/Src/main.c(158): warning:  #188-D: enumerated type mixed with another type
+  			HAL_GPIO_WritePin(
+PIOD, 
+PIO_PIN_2, 1);
+../Core/Src/main.c(159): warning:  #188-D: enumerated type mixed with another type
+  			HAL_GPIO_WritePin(
+PIOC, 
+PIO_PIN_8, 1);
+../Core/Src/main.c(160): warning:  #188-D: enumerated type mixed with another type
+  			HAL_GPIO_WritePin(
+PIOC, 
+PIO_PIN_9, 1);
+../Core/Src/main.c(161): warning:  #188-D: enumerated type mixed with another type
+  			HAL_GPIO_WritePin(
+PIOC, 
+PIO_PIN_10, 0);
+../Core/Src/main.c(162): warning:  #188-D: enumerated type mixed with another type
+  			HAL_GPIO_WritePin(
+PIOD, 
+PIO_PIN_2, 0);
+../Core/Src/main.c(166): warning:  #1035-D: single-precision operand implicitly converted to double-precision
+  			if(vol > 1.65 && flag165 == 0) //停止倒计时与输出波
+../Core/Src/main.c(182): warning:  #1035-D: single-precision operand implicitly converted to double-precision
+  					if(vol < 1.65 && flag165 == 1) //重新小于1.65V
+../Core/Src/main.c(216): warning:  #188-D: enumerated type mixed with another type
+  			HAL_GPIO_WritePin(
+PIOD, 
+PIO_PIN_2, 1);
+../Core/Src/main.c(217): warning:  #188-D: enumerated type mixed with another type
+  			HAL_GPIO_WritePin(
+PIOC, 
+PIO_PIN_8, 1);
+../Core/Src/main.c(218): warning:  #188-D: enumerated type mixed with another type
+  			HAL_GPIO_WritePin(
+PIOC, 
+PIO_PIN_9, 0);
+../Core/Src/main.c(219): warning:  #188-D: enumerated type mixed with another type
+  			HAL_GPIO_WritePin(
+PIOC, 
+PIO_PIN_10, 1);
+../Core/Src/main.c(220): warning:  #188-D: enumerated type mixed with another type
+  			HAL_GPIO_WritePin(
+PIOD, 
+PIO_PIN_2, 0);
+../Core/Src/main.c: 21 warnings, 0 errors
+linking...
+Program Size: Code=13020 RO-data=5080 RW-data=24 ZI-data=1440  
+FromELF: creating hex file...
+"38\38.axf" - 0 Error(s), 21 Warning(s).
+
+<h2>Software Packages used:</h2>
+
+Package Vendor: ARM
+                http://www.keil.com/pack/ARM.CMSIS.5.0.1.pack
+                ARM.CMSIS.5.0.1
+                CMSIS (Cortex Microcontroller Software Interface Standard)
+   * Component: CORE Version: 5.0.1
+
+Package Vendor: Keil
+                http://www.keil.com/pack/Keil.STM32G4xx_DFP.1.2.0.pack
+                Keil.STM32G4xx_DFP.1.2.0
+                STMicroelectronics STM32G4 Series Device Support, Drivers and Examples
+
+<h2>Collection of Component include folders:</h2>
+  .\RTE\_38
+  D:\Keil\ARM\PACK\ARM\CMSIS\5.0.1\CMSIS\Include
+  D:\Keil\ARM\PACK\Keil\STM32G4xx_DFP\1.2.0\Drivers\CMSIS\Device\ST\STM32G4xx\Include
+
+<h2>Collection of Component Files used:</h2>
+
+   * Component: ARM::CMSIS:CORE:5.0.1
+Build Time Elapsed:  00:00:03
+</pre>
+</body>
+</html>

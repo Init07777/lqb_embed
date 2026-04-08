@@ -1,0 +1,24 @@
+#include <REGX52.H>
+#include "Delaytime.h"
+
+unsigned char MatrixKey()
+{
+	unsigned char col,row,key=0xFF;   //col,row分别为列，行
+	for(col=0;col<4;col++)            //遍历列
+	{	
+		P1=0xFF;  
+		P1=~(1<<(3-col));         //检测列
+		for(row=0;row<4;row++)    //遍历行
+		{
+			if((~(1<<7-row))==(P2-P2%16))   //检测理论与现实的前四位是否相等
+			{
+				Delaytime(20);
+				while((~(1<<7-row))==(P2-P2%16));
+				Delaytime(20);
+				key=row*4+col+1;
+				break;
+			}
+		}
+	}
+	return key;
+}

@@ -1,0 +1,10 @@
+#include "main.h"
+#include "adc.h"
+#include "gpio.h"
+#include "stm32g4xx.h"                  // Device header
+#include "hai.h"
+#include "lcd.h"
+#include "stdio.h"
+#include "stdint.h"
+#include "string.h"
+#include "i2c_hal.h"

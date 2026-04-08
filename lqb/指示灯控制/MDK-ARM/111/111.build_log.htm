@@ -1,0 +1,76 @@
+<html>
+<body>
+<pre>
+<h1>µVision Build Log</h1>
+<h2>Tool Versions:</h2>
+IDE-Version: ¦ÌVision V5.39.0.0
+Copyright (C) 2023 ARM Ltd and ARM Germany GmbH. All rights reserved.
+License Information: 1 Ying, 1, LIC=----
+ 
+Tool Versions:
+Toolchain:       MDK-Lite  Version: 5.39.0.0
+Toolchain Path:  D:\Keil\ARM\ARMCC\Bin
+C Compiler:      Armcc.exe V5.06 update 5 (build 528)
+Assembler:       Armasm.exe V5.06 update 5 (build 528)
+Linker/Locator:  ArmLink.exe V5.06 update 5 (build 528)
+Library Manager: ArmAr.exe V5.06 update 5 (build 528)
+Hex Converter:   FromElf.exe V5.06 update 5 (build 528)
+CPU DLL:         SARMCM3.DLL V5.39.0.0
+Dialog DLL:      DCM.DLL V1.17.5.0
+Target DLL:      CMSIS_AGDI.dll V1.33.16.0
+Dialog DLL:      TCM.DLL V1.56.4.0
+ 
+<h2>Project:</h2>
+C:\Users\Ying\Desktop\lqb\Ö¸Ê¾µÆ¿ØÖÆ\MDK-ARM\111.uvprojx
+Project File Date:  03/21/2026
+
+<h2>Output:</h2>
+*** Using Compiler 'V5.06 update 5 (build 528)', folder: 'D:\Keil\ARM\ARMCC\Bin'
+Build target '111'
+compiling main.c...
+../code/hai.h(1): warning:  #1295-D: Deprecated declaration key1 - give arg types
+  uint8_t key1();
+../code/hai.h(2): warning:  #1295-D: Deprecated declaration key2 - give arg types
+  uint8_t key2();
+../code/hai.h(4): warning:  #1-D: last line of file ends without a newline
+  void led_dismass();
+../code/hai.h(4): warning:  #1295-D: Deprecated declaration led_dismass - give arg types
+  void led_dismass();
+../code/headfile.h(7): warning:  #1-D: last line of file ends without a newline
+  #include "stdint.h"
+../Core/Src/main.c(89): warning:  #188-D: enumerated type mixed with another type
+  	HAL_GPIO_WritePin(
+PIOD, 
+PIO_PIN_2, 0);
+../Core/Src/main.c: 6 warnings, 0 errors
+linking...
+Program Size: Code=6482 RO-data=5082 RW-data=28 ZI-data=1636  
+FromELF: creating hex file...
+"111\111.axf" - 0 Error(s), 6 Warning(s).
+
+<h2>Software Packages used:</h2>
+
+Package Vendor: ARM
+                http://www.keil.com/pack/ARM.CMSIS.5.9.0.pack
+                ARM::CMSIS@5.9.0
+                CMSIS (Common Microcontroller Software Interface Standard)
+   * Component: CORE Version: 5.6.0
+
+Package Vendor: Keil
+                http://www.keil.com/pack/Keil.STM32G4xx_DFP.1.2.0.pack
+                Keil::STM32G4xx_DFP@1.2.0
+                STMicroelectronics STM32G4 Series Device Support, Drivers and Examples
+
+<h2>Collection of Component include folders:</h2>
+  ./RTE/_111
+  D:/Keil/ARM/PACK/ARM/CMSIS/5.9.0/CMSIS/Core/Include
+  D:/Keil/ARM/PACK/Keil/STM32G4xx_DFP/1.2.0/Drivers/CMSIS/Device/ST/STM32G4xx/Include
+
+<h2>Collection of Component Files used:</h2>
+
+   * Component: ARM::CMSIS:CORE@5.6.0
+      Include file:  CMSIS/Core/Include/tz_context.h
+Build Time Elapsed:  00:00:01
+</pre>
+</body>
+</html>

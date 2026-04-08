@@ -1,0 +1,28 @@
+--cpu=Cortex-M4.fp.sp
+"3.20\startup_stm32g431xx.o"
+"3.20\main.o"
+"3.20\gpio.o"
+"3.20\stm32g4xx_it.o"
+"3.20\stm32g4xx_hal_msp.o"
+"3.20\stm32g4xx_hal_tim.o"
+"3.20\stm32g4xx_hal_tim_ex.o"
+"3.20\stm32g4xx_hal_pwr_ex.o"
+"3.20\stm32g4xx_hal.o"
+"3.20\stm32g4xx_hal_rcc.o"
+"3.20\stm32g4xx_hal_rcc_ex.o"
+"3.20\stm32g4xx_hal_flash.o"
+"3.20\stm32g4xx_hal_flash_ex.o"
+"3.20\stm32g4xx_hal_flash_ramfunc.o"
+"3.20\stm32g4xx_hal_gpio.o"
+"3.20\stm32g4xx_hal_exti.o"
+"3.20\stm32g4xx_hal_dma.o"
+"3.20\stm32g4xx_hal_dma_ex.o"
+"3.20\stm32g4xx_hal_pwr.o"
+"3.20\stm32g4xx_hal_cortex.o"
+"3.20\system_stm32g4xx.o"
+"3.20\hai.o"
+"3.20\lcd.o"
+--strict --scatter "3.20\3.sct"
+--summary_stderr --info summarysizes --map --load_addr_map_info --xref --callgraph --symbols
+--info sizes --info totals --info unused --info veneers
+--list "3.map" -o 3.20\3.20

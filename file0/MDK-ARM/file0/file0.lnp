@@ -1,0 +1,26 @@
+--cpu=Cortex-M4.fp
+"file0\startup_stm32g431xx.o"
+"file0\main.o"
+"file0\gpio.o"
+"file0\stm32g4xx_it.o"
+"file0\stm32g4xx_hal_msp.o"
+"file0\stm32g4xx_hal_tim.o"
+"file0\stm32g4xx_hal_tim_ex.o"
+"file0\stm32g4xx_hal_pwr_ex.o"
+"file0\stm32g4xx_hal.o"
+"file0\stm32g4xx_hal_rcc.o"
+"file0\stm32g4xx_hal_rcc_ex.o"
+"file0\stm32g4xx_hal_flash.o"
+"file0\stm32g4xx_hal_flash_ex.o"
+"file0\stm32g4xx_hal_flash_ramfunc.o"
+"file0\stm32g4xx_hal_gpio.o"
+"file0\stm32g4xx_hal_exti.o"
+"file0\stm32g4xx_hal_dma.o"
+"file0\stm32g4xx_hal_dma_ex.o"
+"file0\stm32g4xx_hal_pwr.o"
+"file0\stm32g4xx_hal_cortex.o"
+"file0\system_stm32g4xx.o"
+--strict --scatter "file0\file0.sct"
+--summary_stderr --info summarysizes --map --load_addr_map_info --xref --callgraph --symbols
+--info sizes --info totals --info unused --info veneers
+--list "file0.map" -o file0\file0.axf

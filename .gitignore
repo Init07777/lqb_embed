@@ -1,0 +1,28 @@
+# STM32CubeMX IDE
+.DS_Store
+*.log
+
+# MDK-ARM build outputs
+MDK-ARM/*/A.hex
+MDK-ARM/*/*.o
+MDK-ARM/*/*.d
+MDK-ARM/Objects/
+MDK-ARM/Listings/
+
+# Build artifacts
+*.exe
+*.bin
+*.hex
+*.elf
+*.map
+*.lst
+*.crf
+*.d
+*.o
+
+# Backup files
+*.bak
+*~
+
+# Temporary files
+*.tmp

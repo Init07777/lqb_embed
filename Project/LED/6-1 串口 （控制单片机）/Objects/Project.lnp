@@ -1,0 +1,6 @@
+".\Objects\LCD1602.obj",
+".\Objects\Delaytime.obj",
+".\Objects\UART.obj",
+".\Objects\main.obj" 
+TO ".\Objects\Project" 
+PRINT(".\Listings\Project.m51") RAMSIZE(256) 

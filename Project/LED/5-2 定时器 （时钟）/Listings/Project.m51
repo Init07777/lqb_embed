@@ -1,0 +1,511 @@
+BL51 BANKED LINKER/LOCATER V6.22                                                        09/23/2024  22:25:20  PAGE 1
+
+
+BL51 BANKED LINKER/LOCATER V6.22, INVOKED BY:
+D:\KEIL5 C51\KEIL5 C51\C51\BIN\BL51.EXE .\Objects\main.obj, .\Objects\LCD1602.obj, .\Objects\MatrixKey.obj, .\Objects\Ti
+>> mer0.obj, .\Objects\Delaytime.obj TO .\Objects\Project PRINT (.\Listings\Project.m51) RAMSIZE (256)
+
+
+MEMORY MODEL: SMALL
+
+
+INPUT MODULES INCLUDED:
+  .\Objects\main.obj (MAIN)
+  .\Objects\LCD1602.obj (LCD1602)
+  .\Objects\MatrixKey.obj (MATRIXKEY)
+  .\Objects\Timer0.obj (TIMER0)
+  .\Objects\Delaytime.obj (DELAYTIME)
+  D:\KEIL5 C51\KEIL5 C51\C51\LIB\C51S.LIB (?C_STARTUP)
+  D:\KEIL5 C51\KEIL5 C51\C51\LIB\C51S.LIB (?C?CLDOPTR)
+  D:\KEIL5 C51\KEIL5 C51\C51\LIB\C51S.LIB (?C?IMUL)
+  D:\KEIL5 C51\KEIL5 C51\C51\LIB\C51S.LIB (?C?UIDIV)
+  D:\KEIL5 C51\KEIL5 C51\C51\LIB\C51S.LIB (?C_INIT)
+
+
+LINK MAP OF MODULE:  .\Objects\Project (MAIN)
+
+
+            TYPE    BASE      LENGTH    RELOCATION   SEGMENT NAME
+            -----------------------------------------------------
+
+            * * * * * * *   D A T A   M E M O R Y   * * * * * * *
+            REG     0000H     0008H     ABSOLUTE     "REG BANK 0"
+            DATA    0008H     000AH     UNIT         _DATA_GROUP_
+            DATA    0012H     0008H     UNIT         ?DT?_LCD_SHOWSIGNEDNUM?LCD1602
+            DATA    001AH     0007H     UNIT         ?DT?MAIN
+            DATA    0021H     0007H     UNIT         ?DT?_LCD_SHOWHEXNUM?LCD1602
+            DATA    0028H     0006H     UNIT         ?DT?_LCD_SHOWBINNUM?LCD1602
+            DATA    002EH     0003H     UNIT         ?DT?MATRIXKEY?MATRIXKEY
+            DATA    0031H     0001H     UNIT         ?DT?_LCD_SHOWCHAR?LCD1602
+            IDATA   0032H     0001H     UNIT         ?STACK
+
+            * * * * * * *   C O D E   M E M O R Y   * * * * * * *
+            CODE    0000H     0003H     ABSOLUTE     
+                    0003H     0008H                  *** GAP ***
+            CODE    000BH     0003H     ABSOLUTE     
+            CODE    000EH     00A5H     UNIT         ?PR?MAIN?MAIN
+            CODE    00B3H     009FH     UNIT         ?PR?MATRIXKEY?MATRIXKEY
+            CODE    0152H     0094H     UNIT         ?C?LIB_CODE
+            CODE    01E6H     008CH     UNIT         ?C_C51STARTUP
+            CODE    0272H     0048H     UNIT         ?PR?_LCD_SHOWSIGNEDNUM?LCD1602
+            CODE    02BAH     0040H     UNIT         ?PR?_LCD_SHOWHEXNUM?LCD1602
+            CODE    02FAH     003CH     UNIT         ?PR?_LCD_SHOWBINNUM?LCD1602
+            CODE    0336H     0032H     UNIT         ?PR?_LCD_POW?LCD1602
+            CODE    0368H     002CH     UNIT         ?PR?_LCD_WRITEDATA?LCD1602
+            CODE    0394H     0029H     UNIT         ?PR?TIMER0?MAIN
+            CODE    03BDH     0026H     UNIT         ?PR?_LCD_SHOWSTRING?LCD1602
+            CODE    03E3H     0022H     UNIT         ?PR?_LCD_SHOWNUM?LCD1602
+            CODE    0405H     001EH     UNIT         ?PR?_LCD_SETCURSOR?LCD1602
+            CODE    0423H     0018H     UNIT         ?PR?_LCD_WRITECOMMAND?LCD1602
+            CODE    043BH     0015H     UNIT         ?CO?MAIN
+            CODE    0450H     0015H     UNIT         ?PR?_DELAYTIME?DELAYTIME
+BL51 BANKED LINKER/LOCATER V6.22                                                      09/23/2024  22:25:20  PAGE 2
+
+
+            CODE    0465H     0014H     UNIT         ?PR?LCD_INIT?LCD1602
+            CODE    0479H     0010H     UNIT         ?PR?TIMER0_INIT?TIMER0
+            CODE    0489H     000CH     UNIT         ?C_INITSEG
+            CODE    0495H     000AH     UNIT         ?PR?_LCD_SHOWCHAR?LCD1602
+
+
+
+OVERLAY MAP OF MODULE:   .\Objects\Project (MAIN)
+
+
+SEGMENT                                  DATA_GROUP 
+  +--> CALLED SEGMENT                  START    LENGTH
+------------------------------------------------------
+?C_C51STARTUP                          -----    -----
+  +--> ?PR?MAIN?MAIN
+  +--> ?C_INITSEG
+
+?PR?MAIN?MAIN                          -----    -----
+  +--> ?PR?TIMER0_INIT?TIMER0
+  +--> ?PR?LCD_INIT?LCD1602
+  +--> ?CO?MAIN
+  +--> ?PR?_LCD_SHOWSTRING?LCD1602
+  +--> ?PR?_LCD_SHOWNUM?LCD1602
+
+?PR?LCD_INIT?LCD1602                   -----    -----
+  +--> ?PR?_LCD_WRITECOMMAND?LCD1602
+
+?PR?_LCD_WRITECOMMAND?LCD1602          -----    -----
+  +--> ?PR?_DELAYTIME?DELAYTIME
+
+?PR?_LCD_SHOWSTRING?LCD1602            0008H    0004H
+  +--> ?PR?_LCD_SETCURSOR?LCD1602
+  +--> ?PR?_LCD_WRITEDATA?LCD1602
+
+?PR?_LCD_SETCURSOR?LCD1602             000EH    0002H
+  +--> ?PR?_LCD_WRITECOMMAND?LCD1602
+
+?PR?_LCD_WRITEDATA?LCD1602             -----    -----
+  +--> ?PR?_DELAYTIME?DELAYTIME
+
+?PR?_LCD_SHOWNUM?LCD1602               0008H    0006H
+  +--> ?PR?_LCD_SETCURSOR?LCD1602
+  +--> ?PR?_LCD_POW?LCD1602
+  +--> ?PR?_LCD_WRITEDATA?LCD1602
+
+?PR?_LCD_POW?LCD1602                   000EH    0004H
+
+
+
+SYMBOL TABLE OF MODULE:  .\Objects\Project (MAIN)
+
+  VALUE           TYPE          NAME
+  ----------------------------------
+
+  -------         MODULE        MAIN
+  C:0000H         SYMBOL        _ICE_DUMMY_
+  C:000EH         PUBLIC        main
+BL51 BANKED LINKER/LOCATER V6.22                                                      09/23/2024  22:25:20  PAGE 3
+
+
+  C:0394H         PUBLIC        Timer0
+  D:001CH         PUBLIC        sec
+  D:001DH         PUBLIC        day
+  D:001FH         PUBLIC        hour
+  D:0020H         PUBLIC        min
+  D:008CH         PUBLIC        TH0
+  D:008AH         PUBLIC        TL0
+  -------         PROC          MAIN
+  C:000EH         LINE#         10
+  C:000EH         LINE#         11
+  C:000EH         LINE#         12
+  C:0011H         LINE#         13
+  C:0014H         LINE#         14
+  C:0021H         LINE#         15
+  C:002EH         LINE#         16
+  C:003BH         LINE#         17
+  C:0048H         LINE#         18
+  C:0048H         LINE#         19
+  C:0048H         LINE#         20
+  C:004DH         LINE#         21
+  C:004DH         LINE#         22
+  C:0050H         LINE#         23
+  C:0052H         LINE#         24
+  C:0057H         LINE#         25
+  C:0057H         LINE#         26
+  C:005AH         LINE#         27
+  C:005CH         LINE#         28
+  C:0061H         LINE#         29
+  C:0061H         LINE#         30
+  C:0064H         LINE#         31
+  C:006CH         LINE#         32
+  C:0072H         LINE#         33
+  C:0076H         LINE#         34
+  C:0076H         LINE#         35
+  C:0076H         LINE#         36
+  C:0076H         LINE#         37
+  C:0084H         LINE#         38
+  C:0093H         LINE#         39
+  C:00A2H         LINE#         40
+  C:00B1H         LINE#         41
+  -------         ENDPROC       MAIN
+  -------         PROC          TIMER0
+  -------         DO            
+  D:001AH         SYMBOL        i
+  -------         ENDDO         
+  C:0394H         LINE#         44
+  C:0398H         LINE#         48
+  C:03A0H         LINE#         49
+  C:03A3H         LINE#         50
+  C:03A6H         LINE#         51
+  C:03B0H         LINE#         52
+  C:03B0H         LINE#         53
+  C:03B6H         LINE#         54
+  C:03B8H         LINE#         55
+  C:03B8H         LINE#         56
+  -------         ENDPROC       TIMER0
+  -------         ENDMOD        MAIN
+BL51 BANKED LINKER/LOCATER V6.22                                                      09/23/2024  22:25:20  PAGE 4
+
+
+
+  -------         MODULE        LCD1602
+  C:0000H         SYMBOL        _ICE_DUMMY_
+  D:0080H         PUBLIC        P0
+  D:00A0H         PUBLIC        P2
+  C:0423H         PUBLIC        _LCD_WriteCommand
+  C:03E3H         PUBLIC        _LCD_ShowNum
+  C:02FAH         PUBLIC        _LCD_ShowBinNum
+  C:02BAH         PUBLIC        _LCD_ShowHexNum
+  C:037CH         PUBLIC        _LCD_WriteData
+  B:00A0H.7       PUBLIC        LCD_EN
+  C:0465H         PUBLIC        LCD_Init
+  C:03BDH         PUBLIC        _LCD_ShowString
+  C:0495H         PUBLIC        _LCD_ShowChar
+  B:00A0H.6       PUBLIC        LCD_RS
+  B:00A0H.5       PUBLIC        LCD_RW
+  C:0405H         PUBLIC        _LCD_SetCursor
+  C:0272H         PUBLIC        _LCD_ShowSignedNum
+  C:0341H         PUBLIC        _LCD_Pow
+  -------         PROC          _LCD_WRITECOMMAND
+  D:0007H         SYMBOL        Command
+  C:0423H         LINE#         23
+  C:0423H         LINE#         24
+  C:0423H         LINE#         25
+  C:0425H         LINE#         26
+  C:0427H         LINE#         27
+  C:0429H         LINE#         28
+  C:042BH         LINE#         29
+  C:0432H         LINE#         30
+  C:0434H         LINE#         31
+  -------         ENDPROC       _LCD_WRITECOMMAND
+  -------         PROC          L?0041
+  -------         ENDPROC       L?0041
+  -------         PROC          _LCD_WRITEDATA
+  D:0007H         SYMBOL        Data
+  C:037CH         LINE#         39
+  C:037CH         LINE#         40
+  C:037CH         LINE#         41
+  C:037EH         LINE#         42
+  C:0380H         LINE#         43
+  C:0382H         LINE#         44
+  C:0384H         LINE#         45
+  C:038BH         LINE#         46
+  C:038DH         LINE#         47
+  -------         ENDPROC       _LCD_WRITEDATA
+  -------         PROC          _LCD_SETCURSOR
+  D:000EH         SYMBOL        Line
+  D:000FH         SYMBOL        Column
+  C:0405H         LINE#         56
+  C:0409H         LINE#         57
+  C:0409H         LINE#         58
+  C:040EH         LINE#         59
+  C:040EH         LINE#         60
+  C:0411H         LINE#         61
+  C:0413H         LINE#         62
+  C:0418H         LINE#         63
+  C:0418H         LINE#         64
+BL51 BANKED LINKER/LOCATER V6.22                                                      09/23/2024  22:25:20  PAGE 5
+
+
+  C:0422H         LINE#         65
+  C:0422H         LINE#         66
+  -------         ENDPROC       _LCD_SETCURSOR
+  -------         PROC          LCD_INIT
+  C:0465H         LINE#         73
+  C:0465H         LINE#         74
+  C:0465H         LINE#         75
+  C:046AH         LINE#         76
+  C:046FH         LINE#         77
+  C:0474H         LINE#         78
+  -------         ENDPROC       LCD_INIT
+  -------         PROC          _LCD_SHOWCHAR
+  D:0007H         SYMBOL        Line
+  D:0005H         SYMBOL        Column
+  D:0031H         SYMBOL        Char
+  C:0495H         LINE#         88
+  C:0497H         LINE#         89
+  C:0497H         LINE#         90
+  C:049AH         LINE#         91
+  -------         ENDPROC       _LCD_SHOWCHAR
+  -------         PROC          _LCD_SHOWSTRING
+  D:0007H         SYMBOL        Line
+  D:0005H         SYMBOL        Column
+  D:0008H         SYMBOL        String
+  -------         DO            
+  D:000BH         SYMBOL        i
+  -------         ENDDO         
+  C:03BDH         LINE#         101
+  C:03C3H         LINE#         102
+  C:03C3H         LINE#         104
+  C:03C6H         LINE#         105
+  C:03DBH         LINE#         106
+  C:03DBH         LINE#         107
+  C:03DEH         LINE#         108
+  C:03E2H         LINE#         109
+  -------         ENDPROC       _LCD_SHOWSTRING
+  C:0338H         SYMBOL        L?0040
+  -------         PROC          L?0039
+  -------         ENDPROC       L?0039
+  C:0338H         SYMBOL        L?0040
+  -------         PROC          _LCD_POW
+  D:000EH         SYMBOL        X
+  D:0010H         SYMBOL        Y
+  -------         DO            
+  D:0003H         SYMBOL        i
+  D:0006H         SYMBOL        Result
+  -------         ENDDO         
+  C:0341H         LINE#         114
+  C:0349H         LINE#         115
+  C:0349H         LINE#         117
+  C:034DH         LINE#         118
+  C:035DH         LINE#         119
+  C:035DH         LINE#         120
+  C:0364H         LINE#         121
+  C:0367H         LINE#         122
+  C:0367H         LINE#         123
+  -------         ENDPROC       _LCD_POW
+BL51 BANKED LINKER/LOCATER V6.22                                                      09/23/2024  22:25:20  PAGE 6
+
+
+  -------         PROC          _LCD_SHOWNUM
+  D:0007H         SYMBOL        Line
+  D:0005H         SYMBOL        Column
+  D:000AH         SYMBOL        Number
+  D:000CH         SYMBOL        Length
+  -------         DO            
+  D:000DH         SYMBOL        i
+  -------         ENDDO         
+  C:03E3H         LINE#         133
+  C:03E7H         LINE#         134
+  C:03E7H         LINE#         136
+  C:03EAH         LINE#         137
+  C:03F4H         LINE#         138
+  C:03F4H         LINE#         139
+  C:0400H         LINE#         140
+  C:0404H         LINE#         141
+  -------         ENDPROC       _LCD_SHOWNUM
+  -------         PROC          _LCD_SHOWSIGNEDNUM
+  D:0007H         SYMBOL        Line
+  D:0005H         SYMBOL        Column
+  D:0014H         SYMBOL        Number
+  D:0016H         SYMBOL        Length
+  -------         DO            
+  D:0017H         SYMBOL        i
+  D:0018H         SYMBOL        Number1
+  -------         ENDDO         
+  C:0272H         LINE#         151
+  C:0276H         LINE#         152
+  C:0276H         LINE#         155
+  C:0279H         LINE#         156
+  C:0282H         LINE#         157
+  C:0282H         LINE#         158
+  C:0287H         LINE#         159
+  C:028DH         LINE#         160
+  C:028FH         LINE#         162
+  C:028FH         LINE#         163
+  C:0294H         LINE#         164
+  C:029FH         LINE#         165
+  C:029FH         LINE#         166
+  C:02A9H         LINE#         167
+  C:02A9H         LINE#         168
+  C:02B5H         LINE#         169
+  C:02B9H         LINE#         170
+  -------         ENDPROC       _LCD_SHOWSIGNEDNUM
+  -------         PROC          _LCD_SHOWHEXNUM
+  D:0007H         SYMBOL        Line
+  D:0005H         SYMBOL        Column
+  D:0023H         SYMBOL        Number
+  D:0025H         SYMBOL        Length
+  -------         DO            
+  D:0026H         SYMBOL        i
+  D:0027H         SYMBOL        SingleNumber
+  -------         ENDDO         
+  C:02BAH         LINE#         180
+  C:02BEH         LINE#         181
+  C:02BEH         LINE#         183
+  C:02C1H         LINE#         184
+BL51 BANKED LINKER/LOCATER V6.22                                                      09/23/2024  22:25:20  PAGE 7
+
+
+  C:02CBH         LINE#         185
+  C:02CBH         LINE#         186
+  C:02E4H         LINE#         187
+  C:02EBH         LINE#         188
+  C:02EBH         LINE#         189
+  C:02EDH         LINE#         190
+  C:02EFH         LINE#         192
+  C:02EFH         LINE#         193
+  C:02F5H         LINE#         194
+  C:02F5H         LINE#         195
+  C:02F9H         LINE#         196
+  -------         ENDPROC       _LCD_SHOWHEXNUM
+  -------         PROC          _LCD_SHOWBINNUM
+  D:0007H         SYMBOL        Line
+  D:0005H         SYMBOL        Column
+  D:002AH         SYMBOL        Number
+  D:002CH         SYMBOL        Length
+  -------         DO            
+  D:002DH         SYMBOL        i
+  -------         ENDDO         
+  C:02FAH         LINE#         206
+  C:02FEH         LINE#         207
+  C:02FEH         LINE#         209
+  C:0301H         LINE#         210
+  C:030BH         LINE#         211
+  C:030BH         LINE#         212
+  C:0331H         LINE#         213
+  C:0335H         LINE#         214
+  -------         ENDPROC       _LCD_SHOWBINNUM
+  -------         ENDMOD        LCD1602
+
+  -------         MODULE        MATRIXKEY
+  C:0000H         SYMBOL        _ICE_DUMMY_
+  D:0090H         PUBLIC        P1
+  C:00B3H         PUBLIC        MatrixKey
+  -------         PROC          MATRIXKEY
+  -------         DO            
+  D:002EH         SYMBOL        col
+  D:002FH         SYMBOL        row
+  D:0030H         SYMBOL        key
+  -------         ENDDO         
+  C:00B3H         LINE#         4
+  C:00B3H         LINE#         5
+  C:00B3H         LINE#         6
+  C:00B6H         LINE#         7
+  C:00B8H         LINE#         8
+  C:00B8H         LINE#         9
+  C:00BBH         LINE#         10
+  C:00CFH         LINE#         11
+  C:00D2H         LINE#         12
+  C:00D2H         LINE#         13
+  C:00F9H         LINE#         14
+  C:00F9H         LINE#         15
+  C:00FFH         LINE#         17
+  C:0126H         LINE#         19
+  C:012DH         LINE#         20
+  C:0138H         LINE#         21
+BL51 BANKED LINKER/LOCATER V6.22                                                      09/23/2024  22:25:20  PAGE 8
+
+
+  C:013AH         LINE#         22
+  C:013AH         LINE#         23
+  C:0143H         LINE#         24
+  C:014FH         LINE#         25
+  C:0151H         LINE#         28
+  -------         ENDPROC       MATRIXKEY
+  -------         ENDMOD        MATRIXKEY
+
+  -------         MODULE        TIMER0
+  C:0000H         SYMBOL        _ICE_DUMMY_
+  B:00A8H.7       PUBLIC        EA
+  C:0479H         PUBLIC        Timer0_Init
+  D:0089H         PUBLIC        TMOD
+  B:00A8H.1       PUBLIC        ET0
+  D:008CH         PUBLIC        TH0
+  D:008AH         PUBLIC        TL0
+  B:0088H.4       PUBLIC        TR0
+  -------         PROC          TIMER0_INIT
+  C:0479H         LINE#         3
+  C:0479H         LINE#         4
+  C:0479H         LINE#         5
+  C:047CH         LINE#         7
+  C:047FH         LINE#         8
+  C:0482H         LINE#         10
+  C:0484H         LINE#         11
+  C:0486H         LINE#         13
+  C:0488H         LINE#         14
+  -------         ENDPROC       TIMER0_INIT
+  -------         ENDMOD        TIMER0
+
+  -------         MODULE        DELAYTIME
+  C:0000H         SYMBOL        _ICE_DUMMY_
+  C:0450H         PUBLIC        _Delaytime
+  -------         PROC          _DELAYTIME
+  D:0006H         SYMBOL        time
+  -------         DO            
+  D:0005H         SYMBOL        i
+  D:0004H         SYMBOL        j
+  -------         ENDDO         
+  C:0450H         LINE#         3
+  C:0450H         LINE#         4
+  C:0450H         LINE#         6
+  C:0454H         LINE#         7
+  C:0454H         LINE#         8
+  C:0455H         LINE#         9
+  C:0457H         LINE#         10
+  C:0459H         LINE#         12
+  C:0459H         LINE#         13
+  C:045BH         LINE#         14
+  C:045DH         LINE#         15
+  C:0462H         LINE#         16
+  C:0464H         LINE#         17
+  -------         ENDPROC       _DELAYTIME
+  -------         ENDMOD        DELAYTIME
+
+  -------         MODULE        ?C?CLDOPTR
+  C:0152H         PUBLIC        ?C?CLDOPTR
+BL51 BANKED LINKER/LOCATER V6.22                                                      09/23/2024  22:25:20  PAGE 9
+
+
+  -------         ENDMOD        ?C?CLDOPTR
+
+  -------         MODULE        ?C?IMUL
+  C:017FH         PUBLIC        ?C?IMUL
+  -------         ENDMOD        ?C?IMUL
+
+  -------         MODULE        ?C?UIDIV
+  C:0191H         PUBLIC        ?C?UIDIV
+  -------         ENDMOD        ?C?UIDIV
+
+*** WARNING L16: UNCALLED SEGMENT, IGNORED FOR OVERLAY PROCESS
+    SEGMENT: ?PR?_LCD_SHOWCHAR?LCD1602
+
+*** WARNING L16: UNCALLED SEGMENT, IGNORED FOR OVERLAY PROCESS
+    SEGMENT: ?PR?_LCD_SHOWSIGNEDNUM?LCD1602
+
+*** WARNING L16: UNCALLED SEGMENT, IGNORED FOR OVERLAY PROCESS
+    SEGMENT: ?PR?_LCD_SHOWHEXNUM?LCD1602
+
+*** WARNING L16: UNCALLED SEGMENT, IGNORED FOR OVERLAY PROCESS
+    SEGMENT: ?PR?_LCD_SHOWBINNUM?LCD1602
+
+*** WARNING L16: UNCALLED SEGMENT, IGNORED FOR OVERLAY PROCESS
+    SEGMENT: ?PR?MATRIXKEY?MATRIXKEY
+
+Program Size: data=51.0 xdata=0 code=1175
+LINK/LOCATE RUN COMPLETE.  5 WARNING(S),  0 ERROR(S)

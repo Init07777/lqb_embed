@@ -1,0 +1,148 @@
+<html>
+<body>
+<pre>
+<h1>µVision Build Log</h1>
+<h2>Tool Versions:</h2>
+IDE-Version: ¦ÌVision V5.24.2.0
+Copyright (C) 2017 ARM Ltd and ARM Germany GmbH. All rights reserved.
+License Information: 1 Ying, 1, LIC=KRMW3-A6JH8-FWD2N-YV139-F68J2-39QL5
+ 
+Tool Versions:
+Toolchain:       MDK-ARM Plus  Version: 5.24.1
+Toolchain Path:  D:\Keil5 C51\ARM\ARMCC\Bin
+C Compiler:      Armcc.exe V5.06 update 5 (build 528)
+Assembler:       Armasm.exe V5.06 update 5 (build 528)
+Linker/Locator:  ArmLink.exe V5.06 update 5 (build 528)
+Library Manager: ArmAr.exe V5.06 update 5 (build 528)
+Hex Converter:   FromElf.exe V5.06 update 5 (build 528)
+CPU DLL:         SARMCM3.DLL V5.24.1
+Dialog DLL:      DCM.DLL V1.16.0.0
+Target DLL:      CMSIS_AGDI.dll V1.28.3.0
+Dialog DLL:      TCM.DLL V1.32.0.0
+ 
+<h2>Project:</h2>
+C:\Users\Ying\Desktop\STM32CubeMX file\4TÌâÄ¿\26\MDK-ARM\26.uvprojx
+Project File Date:  03/20/2025
+
+<h2>Output:</h2>
+*** Using Compiler 'V5.06 update 5 (build 528)', folder: 'D:\Keil5 C51\ARM\ARMCC\Bin'
+Build target '26'
+compiling hai.c...
+..\code\hai.h(1): warning:  #1295-D: Deprecated declaration lcd_show - give arg types
+  void lcd_show();
+..\code\hai.h(2): warning:  #1295-D: Deprecated declaration led_show - give arg types
+  void led_show();
+..\code\hai.h(3): warning:  #1295-D: Deprecated declaration Duty_cycle_GET - give arg types
+  void Duty_cycle_GET();
+..\code\hai.h(5): warning:  #1295-D: Deprecated declaration B1_KEY - give arg types
+  uint8_t B1_KEY();
+..\code\hai.h(6): warning:  #1295-D: Deprecated declaration B2_KEY - give arg types
+  uint8_t B2_KEY();
+..\code\hai.h(7): warning:  #1295-D: Deprecated declaration B3_KEY - give arg types
+  uint8_t B3_KEY();
+..\code\hai.h(8): warning:  #1295-D: Deprecated declaration B4_KEY - give arg types
+  uint8_t B4_KEY();
+..\code\hai.c(178): error:  #169: expected a declaration
+  	else if(page == 2)
+..\code\hai.c(201): warning:  #12-D: parsing restarts here after previous syntax error
+  					temp_K = 10;
+..\code\hai.c(202): error:  #169: expected a declaration
+  			}
+..\code\hai.c(205): error:  #79: expected a type specifier
+  		LCD_DisplayStringLine(
+ine1, (uint8_t *)text);
+..\code\hai.c(205): error:  #79: expected a type specifier
+  		LCD_DisplayStringLine(
+ine1, (uint8_t *)text);
+..\code\hai.c(205): error:  #260-D: explicit type is missing ("int" assumed)
+  		LCD_DisplayStringLine(
+ine1, (uint8_t *)text);
+..\code\hai.c(205): error:  #147: declaration is incompatible with "void LCD_DisplayStringLine(u8, u8 *)"  (declared at line 187 of "..\code\lcd.h")
+  		LCD_DisplayStringLine(
+ine1, (uint8_t *)text);
+..\code\hai.c(206): error:  #40: expected an identifier
+  		sprintf(text, "     R=%d   ", temp_R);
+..\code\hai.c(206): error:  #260-D: explicit type is missing ("int" assumed)
+  		sprintf(text, "     R=%d   ", temp_R);
+..\code\hai.c(206): error:  #92: identifier-list parameters may only be used in a function definition
+  		sprintf(text, "     R=%d   ", temp_R);
+..\code\hai.c(206): error:  #147-D: declaration is incompatible with "int sprintf(char *restrict, const char *restrict, ...)"  (declared at line 417 of "D:\Keil5 C51\ARM\ARMCC\Bin\..\include\stdio.h")
+  		sprintf(text, "     R=%d   ", temp_R);
+..\code\hai.c(207): error:  #79: expected a type specifier
+  		LCD_DisplayStringLine(
+ine3, (uint8_t *)text);
+..\code\hai.c(207): error:  #79: expected a type specifier
+  		LCD_DisplayStringLine(
+ine3, (uint8_t *)text);
+..\code\hai.c(207): error:  #260-D: explicit type is missing ("int" assumed)
+  		LCD_DisplayStringLine(
+ine3, (uint8_t *)text);
+..\code\hai.c(208): error:  #40: expected an identifier
+  		sprintf(text, "     K=%d   ", temp_K);
+..\code\hai.c(208): error:  #260-D: explicit type is missing ("int" assumed)
+  		sprintf(text, "     K=%d   ", temp_K);
+..\code\hai.c(208): error:  #92: identifier-list parameters may only be used in a function definition
+  		sprintf(text, "     K=%d   ", temp_K);
+..\code\hai.c(209): error:  #79: expected a type specifier
+  		LCD_DisplayStringLine(
+ine4, (uint8_t *)text);
+..\code\hai.c(209): error:  #79: expected a type specifier
+  		LCD_DisplayStringLine(
+ine4, (uint8_t *)text);
+..\code\hai.c(209): error:  #260-D: explicit type is missing ("int" assumed)
+  		LCD_DisplayStringLine(
+ine4, (uint8_t *)text);
+..\code\hai.c(210): error:  #40: expected an identifier
+  		sprintf(text, "              ");
+..\code\hai.c(210): error:  #260-D: explicit type is missing ("int" assumed)
+  		sprintf(text, "              ");
+..\code\hai.c(210): error:  #92: identifier-list parameters may only be used in a function definition
+  		sprintf(text, "              ");
+..\code\hai.c(211): error:  #79: expected a type specifier
+  		LCD_DisplayStringLine(
+ine5, (uint8_t *)text);
+..\code\hai.c(211): error:  #79: expected a type specifier
+  		LCD_DisplayStringLine(
+ine5, (uint8_t *)text);
+..\code\hai.c(211): error:  #260-D: explicit type is missing ("int" assumed)
+  		LCD_DisplayStringLine(
+ine5, (uint8_t *)text);
+..\code\hai.c(212): error:  #169: expected a declaration
+  	}
+..\code\hai.c(225): warning:  #12-D: parsing restarts here after previous syntax error
+  uint8_t led2_state;
+..\code\hai.c(243): error:  #20: identifier "led2_state" is undefined
+  		HAL_GPIO_WritePin(
+PIOC, 
+PIO_PIN_9, led2_state);
+..\code\hai.c(276): error:  #20: identifier "led2_state" is undefined
+  		led2_state = 1 - led2_state;
+..\code\hai.c: 9 warnings, 28 errors
+"26\26.axf" - 28 Error(s), 9 Warning(s).
+
+<h2>Software Packages used:</h2>
+
+Package Vendor: ARM
+                http://www.keil.com/pack/ARM.CMSIS.5.0.1.pack
+                ARM.CMSIS.5.0.1
+                CMSIS (Cortex Microcontroller Software Interface Standard)
+   * Component: CORE Version: 5.0.1
+
+Package Vendor: Keil
+                http://www.keil.com/pack/Keil.STM32G4xx_DFP.1.2.0.pack
+                Keil.STM32G4xx_DFP.1.2.0
+                STMicroelectronics STM32G4 Series Device Support, Drivers and Examples
+
+<h2>Collection of Component include folders:</h2>
+  .\RTE\_26
+  D:\Keil5 C51\ARM\PACK\ARM\CMSIS\5.0.1\CMSIS\Include
+  D:\Keil5 C51\ARM\PACK\Keil\STM32G4xx_DFP\1.2.0\Drivers\CMSIS\Device\ST\STM32G4xx\Include
+
+<h2>Collection of Component Files used:</h2>
+
+   * Component: ARM::CMSIS:CORE:5.0.1
+Target not created.
+Build Time Elapsed:  00:00:02
+</pre>
+</body>
+</html>

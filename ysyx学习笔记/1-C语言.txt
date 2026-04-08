@@ -1,0 +1,15 @@
+1. int main(int argc, char *argv) 
+	argc(argument count): 执行该文件时输入的 命令行参数的数量, (至少为1，因为输入的./main 也算一个命令行参数)
+	argv(argument vevtor): 指向每个命令行参数的指针数组
+如：
+	int main(int argc, char* argv)
+	{
+		printf("命令行的数量为:%d\n", argc);
+		for(int i = 0; i < 1000; i++)
+		{
+			printf("argv[%d]: %s\n", i, argv[i]);
+		}
+	}
+编译：
+	gcc main.c -o main
+	./main hello world  (输出：)
