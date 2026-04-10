@@ -1,0 +1,396 @@
+C51 COMPILER V9.54   MAIN                                                                  10/18/2024 21:42:56 PAGE 1   
+
+
+C51 COMPILER V9.54, COMPILATION OF MODULE MAIN
+OBJECT MODULE PLACED IN .\Objects\main.obj
+COMPILER INVOKED BY: D:\Keil5 C51\Keil5 C51\C51\BIN\C51.EXE main.c OPTIMIZE(8,SPEED) BROWSE DEBUG OBJECTEXTEND PRINT(.\L
+                    -istings\main.lst) TABS(2) OBJECT(.\Objects\main.obj)
+
+line level    source
+
+   1          #include <REGX52.H>
+   2          #include "DS1302.h"
+   3          #include "Delaytime.h"
+   4          #include "Key.h"
+   5          #include "LCD1602.h"
+   6          
+   7          typedef unsigned char u8;typedef unsigned int u16;
+   8          
+   9          u8 keynum;
+  10          u8 mode = 1;
+  11          u8 select = 0;
+  12          u8 month[12] = {31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
+  13          u8 unitnum[7] = {100, 12, 0, 7, 24, 60, 60};
+  14          
+  15          void display_array_time();
+  16          void TimeShow();
+  17          void TimeSet();
+  18          u8 isLeapYear(u8);
+  19          
+  20          void main()
+  21          {
+  22   1        LCD_Init();
+  23   1        DS1302_Init(); 
+  24   1        DS1302_SetTime();
+  25   1        LCD_ShowString(1, 1, "  -  -  -");
+  26   1        LCD_ShowString(2, 1, "  :  :");
+  27   1        while(1)
+  28   1        {
+  29   2          keynum = Key();
+  30   2          if(keynum == 1)
+  31   2            if(mode == 1)
+  32   2            {
+  33   3              mode = 0;
+  34   3              P2 = 0xFF;
+  35   3            }
+  36   2            else
+  37   2            {       
+  38   3              mode = 1;
+  39   3              DS1302_SetTime();
+  40   3              P2 = 01;
+  41   3            }
+  42   2          switch(mode) 
+  43   2          {
+  44   3            case 1: TimeShow();
+  45   3            case 0: TimeSet();
+  46   3          }
+  47   2        }
+  48   1      }
+  49          
+  50          void TimeShow()
+  51          {
+  52   1        DS1302_ReadTime();    //read the time inside the chip into the array
+  53   1        display_array_time(); //display the array as time
+  54   1      }
+C51 COMPILER V9.54   MAIN                                                                  10/18/2024 21:42:56 PAGE 2   
+
+  55          
+  56          void Timeset()
+  57          {
+  58   1        u8 unit;
+  59   1        keynum = Key();
+  60   1        if(keynum)
+  61   1        {
+  62   2          if(keynum == 2) select++;
+  63   2          select %= 7;
+  64   2          LCD_ShowNum(2, 10, select, 1);
+  65   2          switch(select)
+  66   2          {
+  67   3            case 0: LCD_ShowString(2, 11, "year  "); break;
+  68   3            case 1: LCD_ShowString(2, 11, "month "); break;
+  69   3            case 2: LCD_ShowString(2, 11, "date  "); break;
+  70   3            case 3: LCD_ShowString(2, 11, "day   "); break;
+  71   3            case 4: LCD_ShowString(2, 11, "hour  "); break;
+  72   3            case 5: LCD_ShowString(2, 11, "minute"); break;
+  73   3            case 6: LCD_ShowString(2, 11, "second"); break;
+  74   3          }
+  75   2          if(keynum == 3 | keynum ==4)
+  76   2          {
+  77   3            if(keynum == 3) unit = 10;
+  78   3            else unit = 1;
+  79   3            
+  80   3            if(select != 2) 
+  81   3              DS1302_Time[select] = (DS1302_Time[select] + unit) % unitnum[select];
+  82   3            else //modify the number of days
+  83   3            {
+  84   4              if(isLeapYear(DS1302_Time[0]))
+  85   4              {
+  86   5                month[1]++;
+  87   5                DS1302_Time[2] = (DS1302_Time[2] + unit) % month[DS1302_Time[1] - 1];
+  88   5                month[1]--;
+  89   5              }
+  90   4              else
+  91   4                DS1302_Time[2] = (DS1302_Time[2] + unit) % month[DS1302_Time[1] - 1];
+  92   4            }
+  93   3          }
+  94   2        }
+  95   1        display_array_time();
+  96   1      }
+  97            
+  98          u8 isLeapYear(u8 year) 
+  99          {
+ 100   1        if ((year % 4 == 0 && year % 100 != 0) || (year % 400 == 0)) return 1; 
+ 101   1        else  return 0; 
+ 102   1      }
+ 103          
+ 104          void display_array_time()
+ 105          {
+ 106   1        LCD_ShowNum(1, 1, DS1302_Time[0], 2);
+ 107   1        LCD_ShowNum(1, 4, DS1302_Time[1], 2);
+ 108   1        LCD_ShowNum(1, 7, DS1302_Time[2], 2);   
+ 109   1        //LCD_ShowNum(1, 10, DS1302_Time[3], 1);
+ 110   1        switch(DS1302_Time[3])
+ 111   1        {
+ 112   2          case 1: LCD_ShowString(1, 10, "Mon");   break;
+ 113   2          case 2: LCD_ShowString(1, 10, "Tues");  break;
+ 114   2          case 3: LCD_ShowString(1, 10, "Wed");   break;
+ 115   2          case 4: LCD_ShowString(1, 10, "Thurs"); break;
+ 116   2          case 5: LCD_ShowString(1, 10, "Fri");   break;
+C51 COMPILER V9.54   MAIN                                                                  10/18/2024 21:42:56 PAGE 3   
+
+ 117   2          case 6: LCD_ShowString(1, 10, "Sat");   break;
+ 118   2          case 7: LCD_ShowString(1, 10, "Sun");   break;
+ 119   2        }       
+ 120   1        LCD_ShowNum(2, 1, DS1302_Time[4], 2);
+ 121   1        LCD_ShowNum(2, 4, DS1302_Time[5], 2);
+ 122   1        LCD_ShowNum(2, 7, DS1302_Time[6], 2);
+ 123   1      }
+ 124          
+ 125          //void Timeset()
+ 126          //{
+ 127          //  u8 unit;
+ 128          //  key = MatrixKey();
+ 129          //  if(key)
+ 130          //  {
+ 131          //    switch(key)
+ 132          //    {
+ 133          //      case 1: select++;
+ 134          //      case 2: select--;
+ 135          //    }
+ 136          //    select %= 7;
+ 137          //    if(key == 1)
+ 138          //    {
+ 139          //      if(select == 6) select = 0;
+ 140          //      else select++;
+ 141          //    }
+ 142          //    if(key == 2)
+ 143          //    {
+ 144          //      if(select == 0) select = 6;
+ 145          //      else select--;
+ 146          //    }
+ 147          //    LCD_ShowNum(2, 10, select, 1);
+ 148          //    switch(select)
+ 149          //    {
+ 150          //      case 0: LCD_ShowString(2, 11, "year  "); break;
+ 151          //      case 1: LCD_ShowString(2, 11, "month "); break;
+ 152          //      case 2: LCD_ShowString(2, 11, "date  "); break;
+ 153          //      case 3: LCD_ShowString(2, 11, "day   "); break;
+ 154          //      case 4: LCD_ShowString(2, 11, "hour  "); break;
+ 155          //      case 5: LCD_ShowString(2, 11, "minute"); break;
+ 156          //      case 6: LCD_ShowString(2, 11, "second"); break;
+ 157          //    }
+ 158          //    if(key == 3 | key ==4)
+ 159          //    {
+ 160          //      if(key == 3) unit = 10;
+ 161          //      else unit = 1;
+ 162          //      
+ 163          //      if(select != 2) 
+ 164          //        DS1302_Time[select] = (DS1302_Time[select] + unit) % unitnum[select];
+ 165          //      else //modify the number of days
+ 166          //      {
+ 167          //        if(isLeapYear(DS1302_Time[0]))
+ 168          //        {
+ 169          //          month[1]++;
+ 170          //          DS1302_Time[2] = (DS1302_Time[2] + unit) % month[DS1302_Time[1] - 1];
+ 171          //          month[1]--;
+ 172          //        }
+ 173          //        else
+ 174          //          DS1302_Time[2] = (DS1302_Time[2] + unit) % month[DS1302_Time[1] - 1];
+ 175          //      }
+ 176          //    }
+ 177          //  }
+ 178          //  display_array_time();
+C51 COMPILER V9.54   MAIN                                                                  10/18/2024 21:42:56 PAGE 4   
+
+ 179          //  DS1302_SetTime();
+ 180          //}
+ 181          
+ 182          //void TimeSet()
+ 183          //{
+ 184          //  u8 select = 0;
+ 185          ////  TimeShow();
+ 186          //  while(key != 10) //sealed off
+ 187          //  {
+ 188          //    key = MatrixKey();
+ 189          //    if(key)
+ 190          //    {
+ 191          //      if(key == 1) 
+ 192          //      {
+ 193          //        if(select == 6) select = 0;
+ 194          //        else select++;
+ 195          //      }
+ 196          //      if(key == 2) 
+ 197          //      {
+ 198          //        if(select == 0) select = 6;
+ 199          //        else  select--;
+ 200          //      }
+ 201          //      switch(select)
+ 202          //      {
+ 203          //        case 0: LCD_ShowString(2, 11, "year           "); break;
+ 204          //        case 1: LCD_ShowString(2, 11, "month           "); break;
+ 205          //        case 2: LCD_ShowString(2, 11, "date         "); break;
+ 206          //        case 3: LCD_ShowString(2, 11, "day         "); break;
+ 207          //        case 4: LCD_ShowString(2, 11, "hour          "); break;
+ 208          //        case 5: LCD_ShowString(2, 11, "minute          "); break;
+ 209          //        case 6: LCD_ShowString(2, 11, "second        "); break;
+ 210          //      }
+ 211          //      if(key == 3) //modify ten digit
+ 212          //      {
+ 213          //        switch(select)
+ 214          //        {
+ 215          //          case 0: 
+ 216          //          {
+ 217          //            DS1302_Time[select] = (DS1302_Time[select] + 10) % 100;
+ 218          //            LCD_ShowNum(2, 1, DS1302_Time[select], 2);
+ 219          //          }
+ 220          //          case 1: 
+ 221          //          {
+ 222          //            DS1302_Time[select] = (DS1302_Time[select] + 10) % 12;
+ 223          //            LCD_ShowNum(2, 1, DS1302_Time[select], 2);
+ 224          //          }
+ 225          //          case 2: //at this time, DS1302_Time[select] is the currect day of this month
+ 226          //          {
+ 227          //            if(isLeapYear(DS1302_Time[0])) 
+ 228          //            {
+ 229          //              month[1]++;
+ 230          //              DS1302_Time[select] = (DS1302_Time[select] + 10) % month[DS1302_Time[1] - 1];
+ 231          //              month[1]--;
+ 232          //            }
+ 233          //            else 
+ 234          //              DS1302_Time[select] = (DS1302_Time[select] + 10) % month[DS1302_Time[1] - 1];
+ 235          //            LCD_ShowNum(2, 1, DS1302_Time[select], 2);
+ 236          //          }
+ 237          //          case 3: 
+ 238          //          {
+ 239          //            DS1302_Time[select] = (DS1302_Time[select] + 1) % 7; //day
+ 240          ////            LCD_ShowNum(2, 1, DS1302_Time[select], 2);
+C51 COMPILER V9.54   MAIN                                                                  10/18/2024 21:42:56 PAGE 5   
+
+ 241          //            switch(DS1302_Time[3])
+ 242          //            {
+ 243          //              case 1:
+ 244          //                LCD_ShowString(1, 10, "Mon");
+ 245          //                break;
+ 246          //              case 2:
+ 247          //                LCD_ShowString(1, 10, "Tues");
+ 248          //                break;
+ 249          //              case 3:
+ 250          //                LCD_ShowString(1, 10, "Wed");
+ 251          //                break;
+ 252          //              case 4:
+ 253          //                LCD_ShowString(1, 10, "Thurs");
+ 254          //                break;
+ 255          //              case 5:
+ 256          //                LCD_ShowString(1, 10, "Fri");
+ 257          //                break;
+ 258          //              case 6:
+ 259          //                LCD_ShowString(1, 10, "Sat");
+ 260          //                break;
+ 261          //              case 7:
+ 262          //                LCD_ShowString(1, 10, "Sun");
+ 263          //                break;
+ 264          //            } 
+ 265          //          }
+ 266          //          case 4: 
+ 267          //          {
+ 268          //            DS1302_Time[select] = (DS1302_Time[select] + 10) % 24;
+ 269          //            LCD_ShowNum(2, 1, DS1302_Time[select], 2);
+ 270          //          }
+ 271          //          case 5: 
+ 272          //          {
+ 273          //            DS1302_Time[select] = (DS1302_Time[select] + 10) % 60;
+ 274          //            LCD_ShowNum(2, 1, DS1302_Time[select], 2);
+ 275          //          }
+ 276          //          case 6: 
+ 277          //          {
+ 278          //            DS1302_Time[select] = (DS1302_Time[select] + 10) % 60;
+ 279          //            LCD_ShowNum(2, 1, DS1302_Time[select], 2);
+ 280          //          }
+ 281          //        }
+ 282          //      }
+ 283          //      if(key == 4) //modify individual digit
+ 284          //      {
+ 285          //        switch(select)
+ 286          //        {
+ 287          //          case 0: 
+ 288          //          {
+ 289          //            DS1302_Time[select] = (DS1302_Time[select] + 1) % 100;
+ 290          //            LCD_ShowNum(2, 1, DS1302_Time[select], 2);
+ 291          //          }
+ 292          //          case 1: 
+ 293          //          {
+ 294          //            DS1302_Time[select] = (DS1302_Time[select] + 1) % 12;
+ 295          //            LCD_ShowNum(2, 1, DS1302_Time[select], 2);
+ 296          //          }
+ 297          //          case 2: //at this time, DS1302_Time[select] is the currect day of this month
+ 298          //          {
+ 299          //            if(isLeapYear(DS1302_Time[0])) 
+ 300          //            {
+ 301          //              month[1]++;
+ 302          //              DS1302_Time[select] = (DS1302_Time[select] + 1) % month[DS1302_Time[1] - 1];
+C51 COMPILER V9.54   MAIN                                                                  10/18/2024 21:42:56 PAGE 6   
+
+ 303          //              month[1]--;
+ 304          //            }
+ 305          //            else 
+ 306          //              DS1302_Time[select] = (DS1302_Time[select] + 1) % month[DS1302_Time[1] - 1];
+ 307          //            LCD_ShowNum(2, 1, DS1302_Time[select], 2);
+ 308          //          }
+ 309          //          case 3: 
+ 310          //          {
+ 311          //            DS1302_Time[select] = (DS1302_Time[select] + 1) % 7; //day
+ 312          ////            LCD_ShowNum(2, 1, DS1302_Time[select], 2);
+ 313          //            switch(DS1302_Time[3])
+ 314          //            {
+ 315          //              case 1:
+ 316          //                LCD_ShowString(1, 10, "Mon");
+ 317          //                break;
+ 318          //              case 2:
+ 319          //                LCD_ShowString(1, 10, "Tues");
+ 320          //                break;
+ 321          //              case 3:
+ 322          //                LCD_ShowString(1, 10, "Wed");
+ 323          //                break;
+ 324          //              case 4:
+ 325          //                LCD_ShowString(1, 10, "Thurs");
+ 326          //                break;
+ 327          //              case 5:
+ 328          //                LCD_ShowString(1, 10, "Fri");
+ 329          //                break;
+ 330          //              case 6:
+ 331          //                LCD_ShowString(1, 10, "Sat");
+ 332          //                break;
+ 333          //              case 7:
+ 334          //                LCD_ShowString(1, 10, "Sun");
+ 335          //                break;
+ 336          //            } 
+ 337          //          }
+ 338          //          case 4: 
+ 339          //          {
+ 340          //            DS1302_Time[select] = (DS1302_Time[select] + 1) % 24;
+ 341          //            LCD_ShowNum(2, 1, DS1302_Time[select], 2);
+ 342          //          }
+ 343          //          case 5: 
+ 344          //          {
+ 345          //            DS1302_Time[select] = (DS1302_Time[select] + 1) % 60;
+ 346          //            LCD_ShowNum(2, 1, DS1302_Time[select], 2);
+ 347          //          }
+ 348          //          case 6: 
+ 349          //          {
+ 350          //            DS1302_Time[select] = (DS1302_Time[select] + 1) % 60;
+ 351          //            LCD_ShowNum(2, 1, DS1302_Time[select], 2);
+ 352          //          }
+ 353          //        }
+ 354          //      }
+ 355          //    }
+ 356          //    
+ 357          //  }
+ 358          //  LCD_ShowString(2, 11, "now             "); //clear the string
+ 359          //}
+ 360          //  
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =    591    ----
+C51 COMPILER V9.54   MAIN                                                                  10/18/2024 21:42:56 PAGE 7   
+
+   CONSTANT SIZE    =     97    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =     22       1
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

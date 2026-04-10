@@ -1,0 +1,50 @@
+six\hai.o: ..\code\hai.c
+six\hai.o: ..\code\headfile.h
+six\hai.o: ../Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g4xx.h
+six\hai.o: ../Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g431xx.h
+six\hai.o: ../Drivers/CMSIS/Include/core_cm4.h
+six\hai.o: D:\Keil5 C51\ARM\ARMCC\Bin\..\include\stdint.h
+six\hai.o: ../Drivers/CMSIS/Include/cmsis_version.h
+six\hai.o: ../Drivers/CMSIS/Include/cmsis_compiler.h
+six\hai.o: ../Drivers/CMSIS/Include/cmsis_armcc.h
+six\hai.o: ../Drivers/CMSIS/Include/mpu_armv7.h
+six\hai.o: ../Drivers/CMSIS/Device/ST/STM32G4xx/Include/system_stm32g4xx.h
+six\hai.o: ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal.h
+six\hai.o: ../Core/Inc/stm32g4xx_hal_conf.h
+six\hai.o: ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc.h
+six\hai.o: ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_def.h
+six\hai.o: ../Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g4xx.h
+six\hai.o: ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy/stm32_hal_legacy.h
+six\hai.o: D:\Keil5 C51\ARM\ARMCC\Bin\..\include\stddef.h
+six\hai.o: ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc_ex.h
+six\hai.o: ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_gpio.h
+six\hai.o: ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_gpio_ex.h
+six\hai.o: ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma.h
+six\hai.o: ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma_ex.h
+six\hai.o: ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_cortex.h
+six\hai.o: ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_adc.h
+six\hai.o: ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_ll_adc.h
+six\hai.o: ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_adc_ex.h
+six\hai.o: ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_exti.h
+six\hai.o: ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash.h
+six\hai.o: ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash_ex.h
+six\hai.o: ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash_ramfunc.h
+six\hai.o: ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_pwr.h
+six\hai.o: ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_pwr_ex.h
+six\hai.o: ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rtc.h
+six\hai.o: ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rtc_ex.h
+six\hai.o: ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_tim.h
+six\hai.o: ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_tim_ex.h
+six\hai.o: ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart.h
+six\hai.o: ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart_ex.h
+six\hai.o: D:\Keil5 C51\ARM\ARMCC\Bin\..\include\string.h
+six\hai.o: D:\Keil5 C51\ARM\ARMCC\Bin\..\include\stdio.h
+six\hai.o: ../Core/Inc/main.h
+six\hai.o: ../Core/Inc/gpio.h
+six\hai.o: ../Core/Inc/adc.h
+six\hai.o: ../Core/Inc/tim.h
+six\hai.o: ../Core/Inc/rtc.h
+six\hai.o: ../Core/Inc/usart.h
+six\hai.o: ..\code\lcd.h
+six\hai.o: ..\code\hai.h
+six\hai.o: ..\code\i2c_hal.h

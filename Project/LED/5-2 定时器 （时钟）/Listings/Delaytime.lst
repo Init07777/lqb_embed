@@ -1,0 +1,41 @@
+C51 COMPILER V9.54   DELAYTIME                                                             09/23/2024 21:00:31 PAGE 1   
+
+
+C51 COMPILER V9.54, COMPILATION OF MODULE DELAYTIME
+OBJECT MODULE PLACED IN .\Objects\Delaytime.obj
+COMPILER INVOKED BY: D:\Keil5 C51\Keil5 C51\C51\BIN\C51.EXE Delaytime.c OPTIMIZE(8,SPEED) BROWSE DEBUG OBJECTEXTEND PRIN
+                    -T(.\Listings\Delaytime.lst) TABS(2) OBJECT(.\Objects\Delaytime.obj)
+
+line level    source
+
+   1          #include <INTRINS.H>
+   2          
+   3          void Delaytime(unsigned int time)   //@11030MHz
+   4          {
+   5   1        unsigned char i, j;
+   6   1        while(time!=0)
+   7   1        {
+   8   2          _nop_();
+   9   2          i = 2;
+  10   2          j = 198;
+  11   2          do
+  12   2          {
+  13   3            while (--j);
+  14   3          } while (--i);
+  15   2          time--;
+  16   2        }
+  17   1      }
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =     21    ----
+   CONSTANT SIZE    =   ----    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =   ----    ----
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

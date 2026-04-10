@@ -1,0 +1,39 @@
+25\hai.o: ..\code\hai.c
+25\hai.o: ..\code\headfile.h
+25\hai.o: ../Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g4xx.h
+25\hai.o: ../Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g431xx.h
+25\hai.o: ../Drivers/CMSIS/Include/core_cm4.h
+25\hai.o: D:\Keil5 C51\ARM\ARMCC\Bin\..\include\stdint.h
+25\hai.o: ../Drivers/CMSIS/Include/cmsis_version.h
+25\hai.o: ../Drivers/CMSIS/Include/cmsis_compiler.h
+25\hai.o: ../Drivers/CMSIS/Include/cmsis_armcc.h
+25\hai.o: ../Drivers/CMSIS/Include/mpu_armv7.h
+25\hai.o: ../Drivers/CMSIS/Device/ST/STM32G4xx/Include/system_stm32g4xx.h
+25\hai.o: ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal.h
+25\hai.o: ../Core/Inc/stm32g4xx_hal_conf.h
+25\hai.o: ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc.h
+25\hai.o: ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_def.h
+25\hai.o: ../Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g4xx.h
+25\hai.o: ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy/stm32_hal_legacy.h
+25\hai.o: D:\Keil5 C51\ARM\ARMCC\Bin\..\include\stddef.h
+25\hai.o: ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc_ex.h
+25\hai.o: ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_gpio.h
+25\hai.o: ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_gpio_ex.h
+25\hai.o: ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma.h
+25\hai.o: ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma_ex.h
+25\hai.o: ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_cortex.h
+25\hai.o: ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_exti.h
+25\hai.o: ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash.h
+25\hai.o: ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash_ex.h
+25\hai.o: ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash_ramfunc.h
+25\hai.o: ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_pwr.h
+25\hai.o: ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_pwr_ex.h
+25\hai.o: ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_tim.h
+25\hai.o: ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_tim_ex.h
+25\hai.o: ../Core/Inc/main.h
+25\hai.o: ../Core/Inc/tim.h
+25\hai.o: ../Core/Inc/gpio.h
+25\hai.o: D:\Keil5 C51\ARM\ARMCC\Bin\..\include\stdio.h
+25\hai.o: D:\Keil5 C51\ARM\ARMCC\Bin\..\include\string.h
+25\hai.o: ..\code\lcd.h
+25\hai.o: ..\code\hai.h

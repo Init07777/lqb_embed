@@ -1,0 +1,275 @@
+C51 COMPILER V9.54   MAIN                                                                  10/05/2024 19:41:03 PAGE 1   
+
+
+C51 COMPILER V9.54, COMPILATION OF MODULE MAIN
+OBJECT MODULE PLACED IN .\Objects\main.obj
+COMPILER INVOKED BY: D:\Keil5 C51\Keil5 C51\C51\BIN\C51.EXE main.c OPTIMIZE(8,SPEED) BROWSE DEBUG OBJECTEXTEND PRINT(.\L
+                    -istings\main.lst) TABS(2) OBJECT(.\Objects\main.obj)
+
+line level    source
+
+   1          #include <REGX52.H>
+   2          #include "Delaytime.h"
+   3          #include "MatrixKey.h"
+   4          #include "LCD1602.h"
+   5          #include <REGX52.H>
+   6          
+   7          typedef unsigned char u8;
+   8          
+   9          u8 comparearray(u8 [4], u8 [4], u8);
+  10          void judge(u8);
+  11          u8 key;
+  12          u8 a[] = {5, 2, 0, 1, 3, 1, 4}; // store the correct password
+  13          u8 c[] = {2, 0, 0, 4, 0, 9, 0, 5};
+  14          u8 b[16];              // store the input password
+  15          u8 i, j= 0;              // number of digits entered
+  16          u8 is = 0;             // judge and countdown
+  17          u8 p[16];              // the customize password
+  18          
+  19          void main()
+  20          {
+  21   1        while(1)
+  22   1        {
+  23   2          LCD_Init();
+  24   2          while(1)
+  25   2          {
+  26   3            LCD_ShowString(1, 1, "Password:");
+  27   3            key = MatrixKey();
+  28   3            //judge();
+  29   3            if(key == 16) 
+  30   3            {
+  31   4              i = 0;
+  32   4              break;  //break
+  33   4            }
+  34   3            if(key)
+  35   3            {
+  36   4              if(key == 10) key = 0;
+  37   4              if(key < 10)
+  38   4              {
+  39   5                if(key == 10) key = 0;
+  40   5                b[i] = key;
+  41   5                LCD_ShowNum(2, i + 1, key, 1);
+  42   5                i++;
+  43   5              }
+  44   4              else if(key == 11) //customize the password
+  45   4              {
+  46   5                for(i = 0;; i++)
+  47   5                {
+  48   6                  key = MatrixKey();
+  49   6                  if(key)
+  50   6                  {
+  51   7                    if(key == 12)
+  52   7                      break;
+  53   7                    else
+  54   7                      p[i] = key;
+C51 COMPILER V9.54   MAIN                                                                  10/05/2024 19:41:03 PAGE 2   
+
+  55   7                  }
+  56   6                }
+  57   5                LCD_Init();
+  58   5                LCD_ShowString(1, 1, "Customize the");
+  59   5                LCD_ShowString(2, 1, "password OK!");
+  60   5              }
+  61   4              else if(key == 15) //确认
+  62   4              {
+  63   5                if(comparearray(a, b, i)) // the password is right
+  64   5                {
+  65   6                  LCD_ShowString(1, 10, "1Right!");
+  66   6                  Delaytime(1000);
+  67   6                  LCD_Init();
+  68   6                  LCD_ShowString(1, 1, "Countdown:");
+  69   6                      
+  70   6                  LCD_ShowNum(2, 1, 5, 1);Delaytime(1000);
+  71   6                  LCD_ShowNum(2, 1, 4, 1);Delaytime(1000);
+  72   6                  LCD_ShowNum(2, 1, 3, 1);Delaytime(1000);
+  73   6                  LCD_ShowNum(2, 1, 2, 1);Delaytime(1000);
+  74   6                  LCD_ShowNum(2, 1, 1, 1);Delaytime(1000);
+  75   6                  LCD_ShowNum(2, 1, 0, 1);Delaytime(1000);
+  76   6                      
+  77   6                  LCD_Init();
+  78   6                    
+  79   6                  LCD_ShowString(1, 1, "WXX love DJP!");
+  80   6                  LCD_ShowString(2, 1, "DJP love WXX!");
+  81   6                  Delaytime(3000);
+  82   6                  LCD_Init();
+  83   6                  i = 0;
+  84   6                  
+  85   6                    /*LCD_ShowString(1, 1, "Countdown:");
+  86   6                      for(i = 5; i <= 0; i--)
+  87   6                      {
+  88   6                        Delaytime(1000);
+  89   6                        LCD_ShowNum(2, 1, i, 1);
+  90   6                      }
+  91   6                      LCD_Init();
+  92   6                      while(i < 0)
+  93   6                      LCD_ShowString(1, 1, "WXX like DJP!");*/
+  94   6                }
+  95   5                else if(comparearray(b, c, i))
+  96   5                {
+  97   6                  LCD_ShowString(1, 10, "2Right!");
+  98   6                  Delaytime(1000);
+  99   6                  LCD_Init();
+ 100   6                      
+ 101   6                  LCD_ShowString(1, 1, "WXX's birthday:");
+ 102   6                  LCD_ShowString(2, 1, "2004.09.05!");
+ 103   6                  Delaytime(3000);
+ 104   6                  LCD_Init();
+ 105   6                  i = 0;
+ 106   6                }
+ 107   5                else if(comparearray(p, c, i))
+ 108   5                {
+ 109   6                  LCD_ShowString(2, 1, "3Right!");
+ 110   6                  Delaytime(1000);
+ 111   6                  LCD_Init();
+ 112   6                  LCD_ShowString(1, 1, "Customization is");
+ 113   6                      
+ 114   6                  for(j = 0;j < i; j++)
+ 115   6                    LCD_ShowNum(2, j + 1, p[j], 1);
+ 116   6                  Delaytime(3000);
+C51 COMPILER V9.54   MAIN                                                                  10/05/2024 19:41:03 PAGE 3   
+
+ 117   6                  LCD_Init();
+ 118   6                  i = 0;
+ 119   6                }
+ 120   5                else  
+ 121   5                {
+ 122   6                  LCD_ShowString(1, 11, "Error!");
+ 123   6                  i = 0;
+ 124   6                  Delaytime(2000);
+ 125   6                  break;
+ 126   6                }
+ 127   5              }
+ 128   4            }
+ 129   3          }
+ 130   2        }
+ 131   1      }
+ 132            
+ 133          u8 comparearray(u8 a[4], u8 b[4],u8 length)
+ 134          {
+ 135   1        u8 i, is;
+ 136   1        for(i = 0, is = 1; i<length; i++)
+ 137   1          if(a[i] != b[i]) is = 0;
+ 138   1        return is;
+ 139   1      }
+ 140          
+ 141          //void judge(u8 key)
+ 142          //{
+ 143          //  if(key == 16) 
+ 144          //  {
+ 145          //    i = 0;
+ 146          //    break;  //break
+ 147          //  }
+ 148          //  if(key)
+ 149          //  {
+ 150          //    if(key == 10) key = 0;
+ 151          //    if(key < 10)
+ 152          //    {
+ 153          //      if(key == 10) key = 0;
+ 154          //      b[i] = key;
+ 155          //      LCD_ShowNum(2, i + 1, key, 1);
+ 156          //      i++;
+ 157          //    }
+ 158          //    else if(key == 11) //customize the password
+ 159          //    {
+ 160          //      for(i = 0;; i++)
+ 161          //      {
+ 162          //        key = MatrixKey();
+ 163          //        if(key)
+ 164          //        {
+ 165          //          if(key == 12)
+ 166          //            break;
+ 167          //          else
+ 168          //            p[i] = key;
+ 169          //        }
+ 170          //      }
+ 171          //      LCD_Init();
+ 172          //      LCD_ShowString(1, 1, "Customize the");
+ 173          //      LCD_ShowString(2, 1, "password OK!");
+ 174          //    }
+ 175          //    else if(key == 15) //确认
+ 176          //    {
+ 177          //      if(comparearray(a, b, i)) // the password is right
+ 178          //      {
+C51 COMPILER V9.54   MAIN                                                                  10/05/2024 19:41:03 PAGE 4   
+
+ 179          //        LCD_ShowString(1, 10, "1Right!");
+ 180          //        Delaytime(1000);
+ 181          //        LCD_Init();
+ 182          //        LCD_ShowString(1, 1, "Countdown:");
+ 183          //            
+ 184          //        LCD_ShowNum(2, 1, 5, 1);Delaytime(1000);
+ 185          //        LCD_ShowNum(2, 1, 4, 1);Delaytime(1000);
+ 186          //        LCD_ShowNum(2, 1, 3, 1);Delaytime(1000);
+ 187          //        LCD_ShowNum(2, 1, 2, 1);Delaytime(1000);
+ 188          //        LCD_ShowNum(2, 1, 1, 1);Delaytime(1000);
+ 189          //        LCD_ShowNum(2, 1, 0, 1);Delaytime(1000);
+ 190          //            
+ 191          //        LCD_Init();
+ 192          //          
+ 193          //        LCD_ShowString(1, 1, "WXX love DJP!");
+ 194          //        LCD_ShowString(2, 1, "DJP love WXX!");
+ 195          //        Delaytime(3000);
+ 196          //        LCD_Init();
+ 197          //        i = 0;
+ 198          //        
+ 199          //          /*LCD_ShowString(1, 1, "Countdown:");
+ 200          //            for(i = 5; i <= 0; i--)
+ 201          //            {
+ 202          //              Delaytime(1000);
+ 203          //              LCD_ShowNum(2, 1, i, 1);
+ 204          //            }
+ 205          //            LCD_Init();
+ 206          //            while(i < 0)
+ 207          //            LCD_ShowString(1, 1, "WXX like DJP!");*/
+ 208          //      }
+ 209          //      else if(comparearray(b, c, i))
+ 210          //      {
+ 211          //        LCD_ShowString(1, 10, "2Right!");
+ 212          //        Delaytime(1000);
+ 213          //        LCD_Init();
+ 214          //            
+ 215          //        LCD_ShowString(1, 1, "WXX's birthday:");
+ 216          //        LCD_ShowString(2, 1, "2004.09.05!");
+ 217          //        Delaytime(3000);
+ 218          //        LCD_Init();
+ 219          //        i = 0;
+ 220          //      }
+ 221          //      else if(comparearray(p, c, i))
+ 222          //      {
+ 223          //        LCD_ShowString(2, 1, "3Right!");
+ 224          //        Delaytime(1000);
+ 225          //        LCD_Init();
+ 226          //        LCD_ShowString(1, 1, "Customization is");
+ 227          //            
+ 228          //        for(j = 0;j < i; j++)
+ 229          //          LCD_ShowNum(2, j + 1, p[j], 1);
+ 230          //        Delaytime(3000);
+ 231          //        LCD_Init();
+ 232          //        i = 0;
+ 233          //      }
+ 234          //      else  
+ 235          //      {
+ 236          //        LCD_ShowString(1, 11, "Error!");
+ 237          //        i = 0;
+ 238          //        Delaytime(2000);
+ 239          //        break;
+ 240          //      }
+C51 COMPILER V9.54   MAIN                                                                  10/05/2024 19:41:03 PAGE 5   
+
+ 241          //    }
+ 242          //  }
+ 243          //}
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =    636    ----
+   CONSTANT SIZE    =    152    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =     51       7
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

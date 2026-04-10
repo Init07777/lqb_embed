@@ -1,0 +1,31 @@
+file0\gpio.o: ../Core/Src/gpio.c
+file0\gpio.o: ../Core/Inc/gpio.h
+file0\gpio.o: ../Core/Inc/main.h
+file0\gpio.o: ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal.h
+file0\gpio.o: ../Core/Inc/stm32g4xx_hal_conf.h
+file0\gpio.o: ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc.h
+file0\gpio.o: ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_def.h
+file0\gpio.o: ../Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g4xx.h
+file0\gpio.o: ../Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g431xx.h
+file0\gpio.o: ../Drivers/CMSIS/Include/core_cm4.h
+file0\gpio.o: D:\Keil5 C51\ARM\ARMCC\Bin\..\include\stdint.h
+file0\gpio.o: ../Drivers/CMSIS/Include/cmsis_version.h
+file0\gpio.o: ../Drivers/CMSIS/Include/cmsis_compiler.h
+file0\gpio.o: ../Drivers/CMSIS/Include/cmsis_armcc.h
+file0\gpio.o: ../Drivers/CMSIS/Include/mpu_armv7.h
+file0\gpio.o: ../Drivers/CMSIS/Device/ST/STM32G4xx/Include/system_stm32g4xx.h
+file0\gpio.o: ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal.h
+file0\gpio.o: ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy/stm32_hal_legacy.h
+file0\gpio.o: D:\Keil5 C51\ARM\ARMCC\Bin\..\include\stddef.h
+file0\gpio.o: ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc_ex.h
+file0\gpio.o: ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_gpio.h
+file0\gpio.o: ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_gpio_ex.h
+file0\gpio.o: ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma.h
+file0\gpio.o: ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma_ex.h
+file0\gpio.o: ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_cortex.h
+file0\gpio.o: ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_exti.h
+file0\gpio.o: ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash.h
+file0\gpio.o: ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash_ex.h
+file0\gpio.o: ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash_ramfunc.h
+file0\gpio.o: ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_pwr.h
+file0\gpio.o: ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_pwr_ex.h

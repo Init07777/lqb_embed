@@ -1,0 +1,85 @@
+C51 COMPILER V9.54   MAIN                                                                  09/24/2024 15:04:34 PAGE 1   
+
+
+C51 COMPILER V9.54, COMPILATION OF MODULE MAIN
+OBJECT MODULE PLACED IN .\Objects\main.obj
+COMPILER INVOKED BY: D:\Keil5 C51\Keil5 C51\C51\BIN\C51.EXE main.c OPTIMIZE(8,SPEED) BROWSE DEBUG OBJECTEXTEND PRINT(.\L
+                    -istings\main.lst) TABS(2) OBJECT(.\Objects\main.obj)
+
+line level    source
+
+   1          #include <REGX52.H>
+   2          #include "MatrixKey.h"
+   3          #include "lcd1602.h"
+   4          #include "Delaytime.h"
+   5          
+   6          typedef unsigned char u8;
+   7          typedef unsigned int u16;
+   8          
+   9          void main()
+  10          {
+  11   1        u8 x, y = 0;
+  12   1        u8 is = 0; //when is equal to 1 means pengzhuang
+  13   1        u8 key = 0;
+  14   1        while(1)
+  15   1        {
+  16   2          key = MatrixKey();
+  17   2          if(key)
+  18   2          {
+  19   3            LCD_Init();
+  20   3            if(key == 2) // to up
+  21   3              if(y == 1) is = 1;
+  22   3              else y = 3 - y;
+  23   3            else if(key == 7) // to right
+  24   3              if(x == 16) is = 1;
+  25   3              else x++;
+  26   3            else if(key == 10) // to down
+  27   3              if(y == 2) is = 1;
+  28   3              else y = 3 - y;  
+  29   3            else if(key == 5)  // to left
+  30   3              if(x == 1) is = 1;
+  31   3              else x--;
+  32   3            
+  33   3            else if(key == 6)  // still
+  34   3            {
+  35   4              LCD_ShowString(y, x, "o");
+  36   4              while(1)
+  37   4              {
+  38   5                key = MatrixKey();
+  39   5                if(key) break;
+  40   5              }
+  41   4            }
+  42   3            
+  43   3            if(is)
+  44   3            {
+  45   4              is = 0;
+  46   4              
+  47   4              LCD_ShowString(y, x, "o");
+  48   4              LCD_Init();
+  49   4              while(1)
+  50   4              {
+  51   5                key = MatrixKey();
+  52   5                if(key) break;
+  53   5              }
+  54   4            }
+C51 COMPILER V9.54   MAIN                                                                  09/24/2024 15:04:34 PAGE 2   
+
+  55   3            LCD_ShowString(y, x, "o");
+  56   3            
+  57   3          }
+  58   2        }
+  59   1      }
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =    164    ----
+   CONSTANT SIZE    =      2    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =   ----       4
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

@@ -1,0 +1,44 @@
+C51 COMPILER V9.54   MAIN                                                                  10/18/2024 10:27:59 PAGE 1   
+
+
+C51 COMPILER V9.54, COMPILATION OF MODULE MAIN
+OBJECT MODULE PLACED IN .\Objects\main.obj
+COMPILER INVOKED BY: D:\Keil5 C51\Keil5 C51\C51\BIN\C51.EXE main.c OPTIMIZE(8,SPEED) BROWSE DEBUG OBJECTEXTEND PRINT(.\L
+                    -istings\main.lst) TABS(2) OBJECT(.\Objects\main.obj)
+
+line level    source
+
+   1          #include <REGX52.H>
+   2          #include "MatrixKey.h"
+   3          #include "LCD1602.h"
+   4          #include "Delaytime.h"
+   5          
+   6          unsigned char key;
+   7          
+   8          void main()
+   9          {
+  10   1        LCD_Init();
+  11   1        while(1)
+  12   1        {
+  13   2          key = MatrixKey();
+  14   2          if(key)
+  15   2          {
+  16   3            LCD_ShowNum(1, 1, key, 2);
+  17   3            Delaytime(2000);
+  18   3          }
+  19   2        }
+  20   1      }
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =     34    ----
+   CONSTANT SIZE    =   ----    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =      1    ----
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

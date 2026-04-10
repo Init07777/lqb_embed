@@ -1,0 +1,139 @@
+C51 COMPILER V9.54   DS1302                                                                10/12/2024 19:59:32 PAGE 1   
+
+
+C51 COMPILER V9.54, COMPILATION OF MODULE DS1302
+OBJECT MODULE PLACED IN .\Objects\DS1302.obj
+COMPILER INVOKED BY: D:\Keil5 C51\Keil5 C51\C51\BIN\C51.EXE DS1302.c OPTIMIZE(8,SPEED) BROWSE DEBUG OBJECTEXTEND PRINT(.
+                    -\Listings\DS1302.lst) TABS(2) OBJECT(.\Objects\DS1302.obj)
+
+line level    source
+
+   1          #include <REGX52.H>
+   2          
+   3          sbit DS1302_SCLK = P3 ^ 6;
+   4          sbit DS1302_IO = P3 ^ 4;
+   5          sbit DS1302_CE = P3 ^ 5;
+   6          
+   7          #define DS1302_second 0x80
+   8          #define DS1302_minute 0x82
+   9          #define DS1302_hour   0x84
+  10          #define DS1302_date   0x86
+  11          #define DS1302_month  0x88
+  12          #define DS1302_year   0x8C
+  13          #define DS1302_day    0x8A
+  14          #define DS1302_wp     0x8E  //write protect
+  15          
+  16          unsigned char DS1302_Time[] = {24, 10, 12, 6, 23, 59, 57};
+  17          
+  18          void DS1302_Init()
+  19          {
+  20   1        DS1302_CE = 0;
+  21   1        DS1302_SCLK = 0;
+  22   1      }
+  23          
+  24          void DS1302_WriteByte(unsigned char Command, Data)
+  25          {
+  26   1        unsigned char i;
+  27   1        
+  28   1        DS1302_CE = 1;  //start input
+  29   1        
+  30   1        for(i = 0;i < 8;i++)  //write the command
+  31   1        {
+  32   2          DS1302_IO = Command & (0x01 << i);
+  33   2          DS1302_SCLK = 1;  //write in the rising edge(0 to 1)
+  34   2          DS1302_SCLK = 0;
+  35   2        }
+  36   1        for(i = 0;i < 8;i++)  //write the data
+  37   1        {
+  38   2          DS1302_IO = Data & (0x01 << i);
+  39   2          DS1302_SCLK = 1;  //write in the rising edge(0 to 1)
+  40   2          DS1302_SCLK = 0;
+  41   2        }
+  42   1        DS1302_CE = 0;  //stop input
+  43   1      }
+  44            
+  45          unsigned char DS1302_ReadByte(unsigned char Command)
+  46          {
+  47   1        unsigned char i, Data = 0;
+  48   1        Command |= 0x01;   /*change the command of write to the command of read
+  49   1                             the least digit of read command is 1*/
+  50   1        DS1302_CE = 1;    //start input
+  51   1        for(i = 0;i < 8;i++)  //write the command
+  52   1        {
+  53   2          DS1302_IO = Command & (0x01 << i);
+  54   2          DS1302_SCLK = 0;  //read in the descending edge(1 to 0)
+C51 COMPILER V9.54   DS1302                                                                10/12/2024 19:59:32 PAGE 2   
+
+  55   2          DS1302_SCLK = 1;  //
+  56   2        }
+  57   1        for(i = 0; i < 8; i++)  //read the data
+  58   1        {
+  59   2          DS1302_SCLK = 1;  //write in the rising edge(0 to 1)
+  60   2          DS1302_SCLK = 0;
+  61   2          if(DS1302_IO)   //the read value store in IO
+  62   2            Data |= (0x01 << i); 
+  63   2        }
+  64   1        DS1302_CE = 0;  //stop input
+  65   1        return Data;
+  66   1      }
+  67          
+  68          unsigned char BCD_into_Decimal(unsigned char BCD)
+  69          {
+  70   1        return BCD / 16 * 10 + BCD % 16;
+  71   1      }
+  72          
+  73          unsigned char Decimal_into_BCD(unsigned char Decimal)
+  74          {
+  75   1        return Decimal / 10 * 16 + Decimal % 10;
+  76   1      }
+  77          
+  78          void DS1302_SetTime()
+  79          {
+  80   1        DS1302_WriteByte(DS1302_wp, 0x00); //close the write protect to write
+  81   1        
+  82   1        DS1302_WriteByte(DS1302_year, Decimal_into_BCD(DS1302_Time[0]));
+  83   1        DS1302_WriteByte(DS1302_month, Decimal_into_BCD(DS1302_Time[1]));
+  84   1        DS1302_WriteByte(DS1302_date, Decimal_into_BCD(DS1302_Time[2]));
+  85   1        DS1302_WriteByte(DS1302_day, Decimal_into_BCD(DS1302_Time[3]));
+  86   1        DS1302_WriteByte(DS1302_hour, Decimal_into_BCD(DS1302_Time[4]));
+  87   1        DS1302_WriteByte(DS1302_minute, Decimal_into_BCD(DS1302_Time[5]));
+  88   1        DS1302_WriteByte(DS1302_second, Decimal_into_BCD(DS1302_Time[6]));
+  89   1      
+  90   1        DS1302_WriteByte(DS1302_wp, 0x80); //start the write protect
+  91   1      }
+  92          
+  93          void DS1302_ReadTime()
+  94          {
+  95   1        unsigned char temp;
+  96   1        
+  97   1        temp = DS1302_ReadByte(DS1302_year);
+  98   1        DS1302_Time[0] = BCD_into_Decimal(temp);
+  99   1        temp = DS1302_ReadByte(DS1302_month);
+ 100   1        DS1302_Time[1] = BCD_into_Decimal(temp);
+ 101   1        temp = DS1302_ReadByte(DS1302_date);
+ 102   1        DS1302_Time[2] = BCD_into_Decimal(temp);
+ 103   1        temp = DS1302_ReadByte(DS1302_day);
+ 104   1        DS1302_Time[3] = BCD_into_Decimal(temp);
+ 105   1        temp = DS1302_ReadByte(DS1302_hour);
+ 106   1        DS1302_Time[4] = BCD_into_Decimal(temp);
+ 107   1        temp = DS1302_ReadByte(DS1302_minute);
+ 108   1        DS1302_Time[5] = BCD_into_Decimal(temp);
+ 109   1        temp = DS1302_ReadByte(DS1302_second);
+ 110   1        DS1302_Time[6] = BCD_into_Decimal(temp);
+ 111   1      }
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =    369    ----
+   CONSTANT SIZE    =   ----    ----
+C51 COMPILER V9.54   DS1302                                                                10/12/2024 19:59:32 PAGE 3   
+
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =      7       2
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)
